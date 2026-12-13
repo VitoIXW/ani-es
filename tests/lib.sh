@@ -45,6 +45,11 @@ assert_log_no_contiene() {
     else _resultado ok; fi
 }
 
+assert_log_sin_linea() {
+    if grep -qxF -- "$1" <<<"$LOG"; then _resultado fallo "el registro tiene la línea '$1'"
+    else _resultado ok; fi
+}
+
 # Comprobaciones comunes a toda ejecución en modo --json.
 assert_limpio() {
     assert_eq 0 "$RESTOS" "quedaron archivos en HOME, el directorio actual o TMPDIR"

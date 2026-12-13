@@ -28,6 +28,7 @@ NC='\033[0m'
 
 # Modo --json: para usar ani-es desde otros programas, sin menús ni preguntas.
 #   ani-es --json buscar <texto>
+#   ani-es --json episodios <título>
 # Imprime JSON en stdout; los errores van a stderr con salida 2 (uso),
 # 3 (no encontrado) o 4 (fallo al obtener los datos).
 JSON=""
@@ -57,6 +58,16 @@ json_buscar() {
     json_imprimir "$(jq -R . resultados.txt | jq -sc .)"
 }
 
+json_elegir_titulo() {
+    grep -qxF -- "$JSON_TITULO" resultados.txt || json_error 3 "no encontrado: $JSON_TITULO"
+    opcion="$JSON_TITULO"
+}
+
+json_episodios() {
+    [[ -n "$token" && -n "$api_url_base" && -n "$tipo" ]] || json_error 4 "no se pudo leer la ficha de $JSON_TITULO"
+    json_imprimir "$(jq -nc --argjson total "$num_episodios" --arg tipo "$tipo" '{total: $total, tipo: $tipo}')"
+}
+
 if [[ "$1" == "--json" ]]; then
     JSON="$2"
     case "$JSON" in
@@ -65,8 +76,13 @@ if [[ "$1" == "--json" ]]; then
             shift 2
             JSON_BUSQUEDA="$*"
             ;;
+        episodios)
+            [[ -n "$3" ]] || json_error 2 "uso: ani-es --json episodios <título>"
+            JSON_TITULO="$3"
+            JSON_BUSQUEDA="$3"
+            ;;
         *)
-            json_error 2 "uso: ani-es --json buscar <texto>"
+            json_error 2 "uso: ani-es --json buscar <texto> | episodios <título>"
             ;;
     esac
     JSON_DIR=$(mktemp -d) || json_error 4 "no se pudo crear un directorio temporal"
@@ -509,7 +525,9 @@ num_resultados=$(wc -l < resultados.txt)
 
 
 num_animes=$(wc -l < resultados.txt)
-if [[ "$num_animes" == "1" ]]; then
+if [[ -n $JSON ]]; then
+  json_elegir_titulo
+elif [[ "$num_animes" == "1" ]]; then
   opcion=$(cat resultados.txt)
   echo Cargando...
 else
@@ -620,6 +638,7 @@ CONTENIDO=$(curl -s -L "$nuevaurl")
 if [ -z "$num_episodios" ]; then
     num_episodios=0
 fi
+[[ $JSON == episodios ]] && { json_episodios; exit 0; }
 
 if [ -z "$num_episodios" ]; then
   echo -e "Enlace ${CYAN}$nuevaurl${NC} no válido. Por favor ve a ${GREEN} https://github.com/Zhuchii/ani-es ${NC} y abre un issue especificando el enlace y el anime que estabas intentando ver. Lo corregiré y actualizaré el script ;)"
