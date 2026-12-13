@@ -1,0 +1,27 @@
+# URL	fixture	[carpeta de requisitos que copia wget -p]
+https://jkanime.net/buscar/naruto/	buscar_naruto.html
+https://jkanime.net/buscar/Naruto/	buscar_naruto.html
+https://jkanime.net/buscar/Naruto_Shippuden/	buscar_naruto.html
+https://jkanime.net/buscar/Naruto:_Shippuuden_Movie_1/	buscar_naruto.html
+https://jkanime.net/buscar/zzzzqqqq/	buscar_nada.html
+https://jkanime.net/buscar/shingeki_no_kyojin/	buscar_nada.html
+https://jkanime.net/buscar/No_Existe/	buscar_nada.html
+https://jkanime.net/buscar/rock_lee_no_seishun/	buscar_rocklee.html
+https://jkanime.net/buscar/Rock_Lee_no_Seishun_Full-Power_Ninden/	buscar_rocklee.html
+https://jkanime.net/buscar/boruto_co/	buscar_editado.html
+https://jkanime.net/buscar/Sin_Token/	buscar_editado.html
+https://jkanime.net/naruto	serie_naruto.html
+https://jkanime.net/naruto-shippuden	serie_shippuden.html
+https://jkanime.net/naruto-shippuuden-movie-1	serie_movie1.html
+https://jkanime.net/rock-lee-no-seishun-full-power-ninden	serie_rocklee.html
+https://jkanime.net/sin-token	serie_sin_token.html
+https://jkanime.net/ajax/episodes/123/	episodios_naruto.json
+https://jkanime.net/ajax/episodes/142/	episodios_shippuden.json
+https://jkanime.net/ajax/episodes/491/	episodios_movie1.json
+https://jkanime.net/ajax/episodes/530/	episodios_rocklee.json
+https://jkanime.net/naruto/5	ep_naruto_5.html	req_naruto_5
+https://jkanime.net/naruto/6	ep_mediafire.html
+https://jkanime.net/naruto/7	ep_sin_video.html
+https://jkanime.net/naruto-shippuuden-movie-1/pelicula	ep_movie1.html	req_movie1
+https://mediafire.com/file/prueba/	mediafire/index.html
+https://zhuchii.github.io/ani-es/excepciones.json	excepciones.json

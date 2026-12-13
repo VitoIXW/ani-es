@@ -1,0 +1,19 @@
+#!/bin/bash
+# Doble de wget para las pruebas: guarda el fixture en la ruta que crearía `wget -p`.
+. "$(dirname "$0")/_lookup.sh"
+url=""
+for a in "$@"; do case "$a" in http*) url="$a" ;; esac; done
+_log "wget $url"
+entry=$(_lookup "$url")
+if [ -z "$entry" ]; then echo "wget falso: URL sin fixture: $url" >&2; exit 8; fi
+fixture=${entry%%$'\t'*}; req=${entry#*$'\t'}
+path=${url#*://}
+[[ "$path" == */ ]] && path="${path}index.html"
+# Como wget: si un archivo ocupa el sitio de una carpeta, lo borra.
+dir=$(dirname "$path"); p=""
+IFS=/ read -ra parts <<< "$dir"
+for part in "${parts[@]}"; do p="${p:+$p/}$part"; [ -f "$p" ] && rm -f "$p"; done
+mkdir -p "$dir"
+cp "$FIXTURES/$fixture" "$path"
+[ -n "$req" ] && cp -r "$FIXTURES/$req/." .
+exit 0

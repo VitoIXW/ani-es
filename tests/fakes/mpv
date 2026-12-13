@@ -1,0 +1,4 @@
+#!/bin/bash
+# En modo --json nunca debe ejecutarse.
+[ -n "$FAKE_LOG" ] && echo "LLAMADA_PROHIBIDA mpv" >> "$FAKE_LOG"
+exit 1

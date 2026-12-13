@@ -1,0 +1,13 @@
+#!/bin/bash
+# Doble de curl para las pruebas: imprime el fixture de la URL.
+. "$(dirname "$0")/_lookup.sh"
+url=""; prev=""
+for a in "$@"; do
+    case "$prev" in -c) : > "$a" ;; esac
+    case "$a" in http*) url="$a" ;; esac
+    prev="$a"
+done
+_log "curl $url"
+entry=$(_lookup "$url")
+if [ -z "$entry" ]; then echo "curl falso: URL sin fixture: $url" >&2; exit 22; fi
+cat "$FIXTURES/${entry%%$'\t'*}"
