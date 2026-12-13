@@ -40,4 +40,8 @@ done
 run_json video "No Existe" 1
 assert_eq 3 "$CODE" "video de un título inexistente debe salir con 3"
 
+# Una llamada correcta no deja errores en stderr (no lee el historial).
+run_json video Naruto 5
+assert_eq "" "$ERR" "video correcto no debe escribir en stderr"
+
 fin

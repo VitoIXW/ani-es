@@ -82,6 +82,7 @@ json_video() {
 
 json_episodios() {
     [[ -n "$token" && -n "$api_url_base" && -n "$tipo" ]] || json_error 4 "no se pudo leer la ficha de $JSON_TITULO"
+    [[ $json_response == *'"total"'* ]] || json_error 4 "no se pudo obtener el número de episodios de $JSON_TITULO"
     json_imprimir "$(jq -nc --argjson total "$num_episodios" --arg tipo "$tipo" '{total: $total, tipo: $tipo}')"
 }
 
@@ -96,14 +97,14 @@ if [[ "$1" == "--json" ]]; then
         episodios)
             [[ -n "$3" ]] || json_error 2 "uso: ani-es --json episodios <título>"
             JSON_TITULO="$3"
-            JSON_BUSQUEDA="$3"
+            JSON_BUSQUEDA="${3//[\/?#&%;]/ }"
             ;;
         video)
             [[ -n "$3" && -n "$4" ]] || json_error 2 "uso: ani-es --json video <título> <episodio>"
             [[ "$4" =~ ^[1-9][0-9]*$ ]] || json_error 2 "el episodio debe ser un número mayor que 0"
             JSON_TITULO="$3"
             JSON_EP="$4"
-            JSON_BUSQUEDA="$3"
+            JSON_BUSQUEDA="${3//[\/?#&%;]/ }"
             ;;
         *)
             json_error 2 "uso: ani-es --json buscar <texto> | episodios <título> | video <título> <episodio>"
@@ -200,7 +201,7 @@ EOF
     fi
 }
 
-[[ -n $JSON ]] || init_history
+[[ -n $JSON ]] && HISTORY_FILE=/dev/null || init_history
 
 clear
 get_last_cap() {

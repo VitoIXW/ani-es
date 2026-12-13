@@ -25,3 +25,10 @@ https://jkanime.net/naruto/7	ep_sin_video.html
 https://jkanime.net/naruto-shippuuden-movie-1/pelicula	ep_movie1.html	req_movie1
 https://mediafire.com/file/prueba/	mediafire/index.html
 https://zhuchii.github.io/ani-es/excepciones.json	excepciones.json
+https://jkanime.net/buscar/Sin_Total/	buscar_editado.html
+https://jkanime.net/sin-total	serie_sin_total.html
+https://jkanime.net/ajax/episodes/999/	episodios_sin_total.json
+https://jkanime.net/buscar/Fate_Zero/	buscar_editado.html
+https://jkanime.net/fatezero	serie_naruto.html
+https://jkanime.net/buscar/Gochuumon_wa_Usagi_desu_ka/	buscar_editado.html
+https://jkanime.net/gochuumon-wa-usagi-desu-ka-2	serie_naruto.html
