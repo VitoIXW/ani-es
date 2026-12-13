@@ -29,6 +29,7 @@ NC='\033[0m'
 # Modo --json: para usar ani-es desde otros programas, sin menús ni preguntas.
 #   ani-es --json buscar <texto>
 #   ani-es --json episodios <título>
+#   ani-es --json video <título> <episodio>
 # Imprime JSON en stdout; los errores van a stderr con salida 2 (uso),
 # 3 (no encontrado) o 4 (fallo al obtener los datos).
 JSON=""
@@ -63,6 +64,22 @@ json_elegir_titulo() {
     opcion="$JSON_TITULO"
 }
 
+json_elegir_episodio() {
+    (( num_episodios > 0 && JSON_EP > num_episodios )) && json_error 3 "$JSON_TITULO no tiene el episodio $JSON_EP"
+    capi="$JSON_EP"
+}
+
+json_video() {
+    local url tipo
+    url=$(grep -m1 '^http' <<< "$src_contenido")
+    tipo=$(grep -v '^http' <<< "$src_contenido" | grep -m1 .)
+    [[ -n "$url" ]] || json_error 4 "no se encontró el vídeo de $JSON_TITULO, episodio $JSON_EP"
+    if [[ -z "$tipo" ]]; then
+        [[ "$url" == *.m3u8* ]] && tipo="application/vnd.apple.mpegurl" || tipo="video/mp4"
+    fi
+    json_imprimir "$(jq -nc --arg url "$url" --arg tipo "$tipo" '{url: $url, tipo: $tipo}')"
+}
+
 json_episodios() {
     [[ -n "$token" && -n "$api_url_base" && -n "$tipo" ]] || json_error 4 "no se pudo leer la ficha de $JSON_TITULO"
     json_imprimir "$(jq -nc --argjson total "$num_episodios" --arg tipo "$tipo" '{total: $total, tipo: $tipo}')"
@@ -81,8 +98,15 @@ if [[ "$1" == "--json" ]]; then
             JSON_TITULO="$3"
             JSON_BUSQUEDA="$3"
             ;;
+        video)
+            [[ -n "$3" && -n "$4" ]] || json_error 2 "uso: ani-es --json video <título> <episodio>"
+            [[ "$4" =~ ^[1-9][0-9]*$ ]] || json_error 2 "el episodio debe ser un número mayor que 0"
+            JSON_TITULO="$3"
+            JSON_EP="$4"
+            JSON_BUSQUEDA="$3"
+            ;;
         *)
-            json_error 2 "uso: ani-es --json buscar <texto> | episodios <título>"
+            json_error 2 "uso: ani-es --json buscar <texto> | episodios <título> | video <título> <episodio>"
             ;;
     esac
     JSON_DIR=$(mktemp -d) || json_error 4 "no se pudo crear un directorio temporal"
@@ -648,7 +672,9 @@ fi
 
 
 
-if [ "$CONTINUE" == 1 ]; then
+if [[ $JSON == video ]]; then
+  json_elegir_episodio
+elif [ "$CONTINUE" == 1 ]; then
   capi=$last_cap
   progress=$(get_progress "$titulo_elegido")
 
@@ -721,6 +747,7 @@ END
     echo ""
   fi
 fi
+[[ $JSON == video ]] && { json_video; exit 0; }
 
 if [ "$tipo" == "Pelicula" ]; then
   capi=1
