@@ -3,7 +3,7 @@ https://jkanime.net/buscar/naruto/	buscar_naruto.html
 https://jkanime.net/buscar/Naruto/	buscar_naruto.html
 https://jkanime.net/buscar/Naruto_Shippuden/	buscar_naruto.html
 https://jkanime.net/buscar/Naruto:_Shippuuden_Movie_1/	buscar_naruto.html
-https://jkanime.net/buscar/zzzzqqqq/	buscar_nada.html
+https://jkanime.net/buscar/zzzzqqqq/	buscar_vacio.html
 https://jkanime.net/buscar/shingeki_no_kyojin/	buscar_nada.html
 https://jkanime.net/buscar/No_Existe/	buscar_nada.html
 https://jkanime.net/buscar/rock_lee_no_seishun/	buscar_rocklee.html
