@@ -246,6 +246,7 @@ show_help() {
     echo "      -h, --help       Mostrar ayuda"
     echo "      -v, --version    Mostrar versión"
     echo "      -c, --continue   Continua el anime en donde ultimo lo dejaste"
+    echo "      --json           Uso desde otros programas (ver README)"
     echo ""
 }
 
